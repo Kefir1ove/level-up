@@ -3,7 +3,6 @@
 // The "Sign up" buttons open the window.
 // It closes with the × button, a click outside the box and the Esc key.
 // ============================================================
-document.addEventListener("DOMContentLoaded", () => {
 const registerModal = document.querySelector("#register-modal");
 const openButtons = document.querySelectorAll(".open-register");
 const closeButton = document.querySelector("#close-register");
@@ -159,5 +158,4 @@ form.addEventListener("submit", (e) => {
   successMessage.textContent = `Welcome, ${username}! You are registered on LevelUp.`;
   form.reset();     // clear all fields
   updateCounter();  // the counter shows "0 / 300" again
-});
 });

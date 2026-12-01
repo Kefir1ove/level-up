@@ -1,4 +1,3 @@
-document.addEventListener("DOMContentLoaded", () => {
     const burgerButton = document.querySelector("#burger-button");
     const navigation = document.querySelector("#main-navigation");
 
@@ -97,8 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
         topButton.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
-    }
-});
+    };
 
 
 
