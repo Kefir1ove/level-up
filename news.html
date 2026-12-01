@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News</title>
+  <script src="js/tailwind.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/news.js" defer></script>
+  <script src="js/common.js" defer></script>
+</head>
+
+<body class="bg-[#0B0B14]
+            text-[#F3F4F6]
+             min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-[#151525] border-b">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex flex-row items-center justify-between relative">
+
+        <!-- Logo: Left -->
+        <a href="index.html" class="shrink-0">
+            <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+        </a>
+
+        <!-- Burger button: Mobile -->
+        <button id="burger-button" class="md:hidden text-3xl cursor-pointer" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+        ☰
+        </button>
+
+        <!-- Navigation: Center -->
+        <nav id="main-navigation"
+            class="hidden absolute top-full left-0 w-full bg-[#151525] border-b md:border-0 md:static md:block md:w-auto md:flex-1">
+
+            <ul class="flex flex-col md:flex-row items-center justify-center gap-6 py-5 md:py-0">
+
+                <li>
+                    <a href="games.html" class="hover:text-[#8B5CF6] transition">Games</a>
+                </li>
+
+                <li>
+                    <a href="review.html" class="hover:text-[#8B5CF6] transition">Reviews</a>
+                </li>
+
+                <li>
+                    <a href="news.html" class="hover:text-[#8B5CF6] transition">News</a>
+                </li>
+
+                <!-- Mobile buttons -->
+                <li class="md:hidden">
+                    <button id="theme-toggle-mobile" type="button"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        Light mode
+                    </button>
+                </li>
+
+                <li class="md:hidden">
+                    <a href="#footer"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        About us
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Right buttons: Desktop -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+
+            <button id="theme-toggle" type="button"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                Light mode
+            </button>
+
+            <a href="#footer"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                About us
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+  <main class="max-w-6xl xl:max-w-[100%]
+               mx-auto
+               px-6 xl:px-12
+               py-10 md:py-16">
+
+    <section id="featured-story" aria-labelledby="featured-title">
+      <article class="flex flex-col md:flex-row
+                  md:items-center
+                  gap-6 md:gap-10
+                  bg-[#151525]
+                  border border-[#9CA3AF]/20
+                  rounded-2xl
+                  overflow-hidden">
+
+        <div class="md:flex-1">
+          <img src="images/featured.jpg" alt="Silent Hill Townfall" class="w-full">
+        </div>
+
+        <div class="md:flex-1 p-6 md:p-8 xl:p-12">
+
+          <div class="flex items-center gap-4">
+            <span class="text-xs
+                     font-bold
+                     uppercase
+                     tracking-wide
+                     text-[#22D3EE]">
+              Horror
+            </span>
+
+            <time datetime="2026-10-13" class="text-sm text-[#9CA3AF]">
+              13 Oct 2026
+            </time>
+          </div>
+
+          <h2 id="featured-title" class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl
+                 font-extrabold mt-4">
+            Silent Hill Is Entering a New Era
+          </h2>
+
+          <p class="text-[#9CA3AF] leading-relaxed mt-4">
+            Following the release of Silent Hill: Townfall,
+            Konami says the revival of the legendary horror series
+            is only beginning. More projects are already planned
+            for the future.
+          </p>
+
+          <a href="#" class="inline-block
+                bg-[#8B5CF6] hover:bg-[#8B5CF6]/80
+                transition
+                text-[#F3F4F6]
+                font-bold
+                px-6 py-3
+                rounded-lg
+                mt-6
+                cursor-pointer">
+            Read more
+          </a>
+
+        </div>
+      </article>
+    </section>
+
+    <section id="latest-news" aria-labelledby="latest-title" class="mt-12 md:mt-16">
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h2 id="latest-title" class="text-2xl md:text-3xl font-bold">
+          Latest News
+        </h2>
+
+        <label class="flex items-center gap-3 text-sm text-[#9CA3AF]">
+          Sort by
+          <select id="news-sort"
+                  class="bg-[#151525] text-[#F3F4F6]
+                         border border-[#9CA3AF]/20
+                         focus:border-[#22D3EE] outline-none
+                         rounded-lg px-4 py-2 cursor-pointer">
+            <option value="newest">Date: newest first</option>
+            <option value="oldest">Date: oldest first</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Cards are created by js/news.js from the array in js/data.js -->
+      <div id="news-list" class="flex flex-col xl:grid xl:grid-cols-4 gap-6 mt-6"></div>
+    </section>
+
+    <section id="upcoming-releases" aria-labelledby="releases-title" class="mt-12 md:mt-16">
+
+      <h2 id="releases-title" class="text-2xl md:text-3xl font-bold">
+        Upcoming Releases
+      </h2>
+
+      <div class="mt-6 bg-[#151525] border border-[#9CA3AF]/20 rounded-2xl p-6 md:p-8 text-center">
+        <img src="images/news-8.jpg" alt="Castlevania: Belmont's Curse"
+             class="w-full max-w-md h-auto mx-auto rounded-xl object-cover">
+
+        <a href="https://store.steampowered.com/app/4231820/Castlevania_Belmonts_Curse/"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-block mt-4 mb-6
+                  bg-[#8B5CF6] hover:bg-[#8B5CF6]/80 transition
+                  text-[#F3F4F6] font-bold
+                  px-6 py-3 rounded-lg">
+          View on Steam
+        </a>
+
+        <p class="text-sm text-[#9CA3AF]">
+          Next release:
+          <span id="countdown-title" class="font-bold text-[#F3F4F6]"></span>
+        </p>
+
+        <div id="countdown-timer" class="grid grid-cols-4 gap-3 max-w-md mx-auto mt-4">
+          <div>
+            <span id="cd-days" class="block text-3xl md:text-4xl font-extrabold text-[#22D3EE]">00</span>
+            <span class="text-xs uppercase tracking-wide text-[#9CA3AF]">Days</span>
+          </div>
+          <div>
+            <span id="cd-hours" class="block text-3xl md:text-4xl font-extrabold text-[#22D3EE]">00</span>
+            <span class="text-xs uppercase tracking-wide text-[#9CA3AF]">Hours</span>
+          </div>
+          <div>
+            <span id="cd-minutes" class="block text-3xl md:text-4xl font-extrabold text-[#22D3EE]">00</span>
+            <span class="text-xs uppercase tracking-wide text-[#9CA3AF]">Minutes</span>
+          </div>
+          <div>
+            <span id="cd-seconds" class="block text-3xl md:text-4xl font-extrabold text-[#22D3EE]">00</span>
+            <span class="text-xs uppercase tracking-wide text-[#9CA3AF]">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6
+              bg-[#151525]
+              border border-[#9CA3AF]/20
+              rounded-2xl
+              overflow-hidden">
+
+        <table class="w-full text-left">
+
+          <thead class="bg-[#0B0B14]
+                    text-xs md:text-sm
+                    uppercase
+                    tracking-wide
+                    text-[#22D3EE]">
+
+            <tr>
+              <th scope="col" class="px-4 md:px-6 py-3">
+                Release date
+              </th>
+
+              <th scope="col" class="px-4 md:px-6 py-3">
+                Game
+              </th>
+
+              <th scope="col" class="px-4 md:px-6 py-3">
+                Platform
+              </th>
+            </tr>
+
+          </thead>
+
+          <tbody id="releases-body" class="text-sm md:text-base">
+
+            <tr data-release="2026-12-15T00:00:00" class="border-t border-[#9CA3AF]/20 hover:bg-[#0B0B14] transition">
+
+              <td class="px-4 md:px-6 py-4
+                     font-bold text-[#22D3EE]">
+                15 Dec
+              </td>
+
+              <td class="px-4 md:px-6 py-4 font-bold">
+                <div class="flex items-center gap-4">
+                  <img src="images/news-8.jpg" alt="Castlevania: Belmont's Curse"
+                       class="w-16 h-16 md:w-24 md:h-16 object-cover rounded-lg">
+                  <a href="https://store.steampowered.com/app/4231820/Castlevania_Belmonts_Curse/"
+                     target="_blank" rel="noopener noreferrer"
+                     class="hover:text-[#8B5CF6] transition">
+                    Castlevania: Belmont's Curse
+                  </a>
+                </div>
+              </td>
+
+              <td class="px-4 md:px-6 py-4 text-[#9CA3AF]">
+                PC, PS5, Xbox, Switch
+              </td>
+
+            </tr>
+
+
+            <tr data-release="2026-12-16T00:00:00" class="border-t border-[#9CA3AF]/20 hover:bg-[#0B0B14] transition">
+
+              <td class="px-4 md:px-6 py-4
+                     font-bold text-[#22D3EE]">
+                16 Dec
+              </td>
+
+              <td class="px-4 md:px-6 py-4 font-bold">
+                <div class="flex items-center gap-4">
+                  <img src="images/news-7.jpg" alt="Tenebris Somnia"
+                       class="w-16 h-16 md:w-24 md:h-16 object-cover rounded-lg">
+                  <span>Tenebris Somnia</span>
+                </div>
+              </td>
+
+              <td class="px-4 md:px-6 py-4 text-[#9CA3AF]">
+                PC
+              </td>
+
+            </tr>
+
+
+            <tr data-release="2026-12-22T00:00:00" class="border-t border-[#9CA3AF]/20 hover:bg-[#0B0B14] transition">
+
+              <td class="px-4 md:px-6 py-4
+                     font-bold text-[#22D3EE]">
+                22 Dec
+              </td>
+
+              <td class="px-4 md:px-6 py-4 font-bold">
+                <div class="flex items-center gap-4">
+                  <img src="images/news-6.jpg" alt="Final Fantasy Resonance"
+                       class="w-16 h-16 md:w-24 md:h-16 object-cover rounded-lg">
+                  <span>Final Fantasy Resonance</span>
+                </div>
+              </td>
+
+              <td class="px-4 md:px-6 py-4 text-[#9CA3AF]">
+                PC, PS5, Xbox, Switch 2
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+  </main>
+
+        <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <a href="index.html" class="text-2xl font-bold">
+                            Level<span class="text-[#8B5CF6]">Up</span>
+                        </a>
+                        <p class="text-[#9CA3AF] text-sm mt-3">
+                           Your guide to the world of games.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="index.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Home</a></li>
+                            <li><a href="games.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Games</a></li>
+                            <li><a href="review.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Reviews</a></li>
+                            <li><a href="news.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">News</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Follow us</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="mailto:hello@levelup.gg"
+                                    class="text-[#9CA3AF] hover:text-[#22D3EE] transition">hello@levelup.gg</a></li>
+                            <li><a href="https://www.youtube.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">YouTube</a></li>
+                            <li><a href="https://www.instagram.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Instagram</a></li>
+                            <li><a href="https://discord.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Discord</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 text-center text-xs text-[#9CA3AF]">
+                    &copy; 2026 LevelUp. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <button id="back-to-top" type="button" aria-label="Scroll to top" title="Scroll to top" class="hidden fixed right-6 bottom-6 z-50 w-12 h-12 rounded-full bg-[#8B5CF6] text-white text-2xl shadow-lg hover:scale-105 transition">↑</button>
+</body>
+
+</html>

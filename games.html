@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games | LevelUp</title>
+    <link rel="stylesheet" href="games.css">
+    <script src="js/tailwind.js"></script>
+</head>
+
+<body>
+    <header class="sticky top-0 z-40 bg-[#151525] border-b">
+        <div class="max-w-6xl mx-auto px-6 h-16 md:h-20 flex flex-row justify-between items-center">
+            <a href="index.html">
+                <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+            </a>
+
+            <input type="checkbox" id="menu" class="peer hidden">   
+            <label for="menu" class="md:hidden text-3xl cursor-pointer">☰</label>
+
+            <nav
+                class="hidden peer-checked:block md:block absolute md:static top-full left-0 w-full md:w-auto bg-[#151525] border-b md:border-0 font-medium mx-auto">
+                <ul class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 px-6 md:px-0 py-4 md:py-0">
+                    <li><a href="games.html" class="hover:text-[#8B5CF6]">Games</a></li>
+                    <li><a href="review.html" class="hover:text-[#8B5CF6]">Reviews</a></li>
+                    <li><a href="news.html" class="hover:text-[#8B5CF6]">News</a></li>
+                </ul>
+            </nav>
+
+            <div
+                class="border-2 border-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-[#fff] transition font-bold px-8 py-4 rounded-full">
+                <a href="#footer">About us</a>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="page-container page-main">
+        <section class="page-intro">
+            <p class="eyebrow">DISCOVER YOUR NEXT ADVENTURE</p>
+            <h1>Explore Games</h1>
+            <p class="intro-text">
+                From unforgettable RPGs to heart-pounding horror, find your next favourite game.
+            </p>
+        </section>
+
+        <!-- SECTION 1: Browse by Genre -->
+        <section class="genre-section" aria-labelledby="genre-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FIND YOUR STYLE</p>
+                    <h2 id="genre-title">Browse by Genre</h2>
+                </div>
+            </div>
+
+            <nav class="genre-list" aria-label="Game genres">
+                <a class="genre-tag active-tag" href="#all-games">All Games</a>
+                <a class="genre-tag" href="#rpg">RPG</a>
+                <a class="genre-tag" href="#action">Action</a>
+                <a class="genre-tag" href="#horror">Horror</a>
+                <a class="genre-tag" href="#adventure">Adventure</a>
+            </nav>
+            <p class="genre-note">Choose a genre to jump to a matching game below.</p>
+        </section>
+
+        <!-- SECTION 2: All Games -->
+        <section class="games-section" id="all-games" aria-labelledby="games-title">
+            <div class="section-heading games-heading">
+                <div>
+                    <p class="eyebrow">THE GAME LIBRARY</p>
+                    <h2 id="games-title">All Games</h2>
+                </div>
+                <p class="section-description">Eight worlds. Countless ways to play.</p>
+            </div>
+
+            <div class="games-grid">
+                <article class="game-card" id="rpg">
+                    <img class="game-cover"
+                         src="images/Elden_Ring_-_cover.jpg"
+                         alt="Gaming setup representing Elden Ring">
+                    <div class="game-info">
+                        <div class="game-tags"><span>RPG</span><span>Action</span></div>
+                        <h3>Elden Ring</h3>
+                        <p class="game-meta">2022 <span>·</span> PC, PlayStation, Xbox</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.5/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card" id="action">
+                    <img class="game-cover"
+                         src="images/cyberbug2077.jpg"
+                         alt="Neon gaming setup representing Cyberpunk 2077">
+                    <div class="game-info">
+                        <div class="game-tags"><span>RPG</span><span>Action</span></div>
+                        <h3>Cyberpunk 2077</h3>
+                        <p class="game-meta">2020 <span>·</span> PC, PlayStation, Xbox</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.0/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card" id="adventure">
+                    <img class="game-cover"
+                         src="images/mainkamph.jpg"
+                         alt="Controller and gaming equipment representing Minecraft">
+                    <div class="game-info">
+                        <div class="game-tags"><span>Adventure</span><span>Sandbox</span></div>
+                        <h3>Minecraft</h3>
+                        <p class="game-meta">2011 <span>·</span> PC, Console, Mobile</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.0/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-cover"
+                         src="images/red dead tuberculosis2.jpg"
+                         alt="Expansive landscape representing Red Dead Redemption 2">
+                    <div class="game-info">
+                        <div class="game-tags"><span>Adventure</span><span>Action</span></div>
+                        <h3>Red Dead Redemption 2</h3>
+                        <p class="game-meta">2018 <span>·</span> PC, PlayStation, Xbox</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.7/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-cover"
+                         src="images/elf have no honor and beer.jpg"
+                         alt="Mountain landscape representing The Witcher 3">
+                    <div class="game-info">
+                        <div class="game-tags"><span>RPG</span><span>Adventure</span></div>
+                        <h3>The Witcher 3</h3>
+                        <p class="game-meta">2015 <span>·</span> PC, PlayStation, Xbox, Switch</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.5/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card" id="horror">
+                    <img class="game-cover"
+                         src="images/backflip and aura4.jpg"
+                         alt="Dark atmospheric scene representing Resident Evil 4">
+                    <div class="game-info">
+                        <div class="game-tags"><span>Horror</span><span>Action</span></div>
+                        <h3>Resident Evil 4</h3>
+                        <p class="game-meta">2023 <span>·</span> PC, PlayStation, Xbox</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.0/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-cover"
+                         src="images/fanoflizardanddnd.jpg"
+                         alt="Fantasy landscape representing Baldur's Gate 3">
+                    <div class="game-info">
+                        <div class="game-tags"><span>RPG</span><span>Adventure</span></div>
+                        <h3>Baldur's Gate 3</h3>
+                        <p class="game-meta">2023 <span>·</span> PC, PlayStation, Xbox</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.6/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-cover"
+                         src="images/orphan.jpg"
+                         alt="Gaming scene representing Hollow Knight">
+                    <div class="game-info">
+                        <div class="game-tags"><span>Adventure</span><span>Action</span></div>
+                        <h3>Hollow Knight</h3>
+                        <p class="game-meta">2017 <span>·</span> PC, PlayStation, Xbox, Switch</p>
+                        <div class="game-bottom">
+                            <p class="rating"><span>★</span> 9.3/10</p>
+                            <a class="review-link" href="review.html">Read Review <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        
+        <section class="editors-section" aria-labelledby="editors-title">
+            <div class="editors-image-wrap">
+                <img src="images/chekanayamoneta.jpg"
+                     alt="Atmospheric fantasy landscape selected by the editors">
+                <span class="choice-badge">EDITOR'S PICK</span>
+            </div>
+
+            <div class="editors-content">
+                <p class="eyebrow">OUR CURRENT FAVOURITE</p>
+                <h2 id="editors-title">The Witcher 3: Wild Hunt</h2>
+                <p>
+                    Explore a vast fantasy world filled with memorable characters, difficult choices
+                    and quests that stay with you long after the adventure ends.
+                </p>
+                <div class="editors-details">
+                    <span>Fantasy RPG</span>
+                    <span>★ 9.5/10</span>
+                </div>
+                <a class="primary-button" href="review.html">Read the Review <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+        <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <a href="index.html" class="text-2xl font-bold">
+                            Level<span class="text-[#8B5CF6]">Up</span>
+                        </a>
+                        <p class="text-[#9CA3AF] text-sm mt-3">
+                           Your guide to the world of games.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="index.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Home</a></li>
+                            <li><a href="games.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Games</a></li>
+                            <li><a href="review.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Reviews</a></li>
+                            <li><a href="news.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">News</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Follow us</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="mailto:hello@levelup.gg"
+                                    class="text-[#9CA3AF] hover:text-[#22D3EE] transition">hello@levelup.gg</a></li>
+                            <li><a href="https://www.youtube.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">YouTube</a></li>
+                            <li><a href="https://www.instagram.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Instagram</a></li>
+                            <li><a href="https://discord.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Discord</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 text-center text-xs text-[#9CA3AF]">
+                    &copy; 2026 LevelUp. All rights reserved.
+                </div>
+            </div>
+        </footer>
+</body>
+</html>

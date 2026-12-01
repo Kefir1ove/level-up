@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/tailwind.js"></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <title>LevelUp - Home</title>
+</head>
+
+<body class="bg-[#0B0B14] text-[#F3F4F6]">
+<header class="sticky top-0 z-40 bg-[#151525] border-b">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex flex-row items-center justify-between relative">
+
+        <!-- Logo: Left -->
+        <a href="index.html" class="shrink-0">
+            <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+        </a>
+
+        <!-- Burger button: Mobile -->
+        <button id="burger-button" class="md:hidden text-3xl cursor-pointer" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+        ☰
+        </button>
+
+        <!-- Navigation: Center -->
+        <nav id="main-navigation"
+            class="hidden absolute top-full left-0 w-full bg-[#151525] border-b md:border-0 md:static md:block md:w-auto md:flex-1">
+
+            <ul class="flex flex-col md:flex-row items-center justify-center gap-6 py-5 md:py-0">
+
+                <li>
+                    <a href="games.html" class="hover:text-[#8B5CF6] transition">Games</a>
+                </li>
+
+                <li>
+                    <a href="review.html" class="hover:text-[#8B5CF6] transition">Reviews</a>
+                </li>
+
+                <li>
+                    <a href="news.html" class="hover:text-[#8B5CF6] transition">News</a>
+                </li>
+
+                <!-- Mobile buttons -->
+                <li class="md:hidden">
+                    <button id="theme-toggle-mobile" type="button"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        Light mode
+                    </button>
+                </li>
+
+                <li class="md:hidden">
+                    <a href="#footer"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        About us
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Right buttons: Desktop -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+
+            <button id="theme-toggle" type="button"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                Light mode
+            </button>
+
+            <a href="#footer"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                About us
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+    <main>
+        <!--Hero-->
+        <section
+            class="max-w-6xl mx-auto px-6 py-12 md:py-20 flex flex-col md:flex-row items-center gap-10 bg-[#151525] mt-12">
+
+            <div class="flex-1 text-center md:text-left">
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-4">Enter Your Next Adventure</h1>
+                <p class="text-lg text-[#9CA3AF] mt-6">LevelUp is a modern gaming portal where everyone can find their
+                    next adventure: fresh reviews,
+                    a genre-based game catalog, and the latest news from the gaming industry.</p>
+
+                <div class="flex flex-col md:flex-row gap-4 mt-8">
+                    <a href="games.html"
+                        class="border-2 border-[#22D3EE] hover:bg-[#22D3EE] transition hover:text-white font-bold px-8 py-4 rounded-full">Explore
+                        Games</a>
+                    <a href="review.html"
+                        class="border-2 border-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-white transition font-bold px-8 py-4 rounded-full">Read
+                        Reviews</a>
+                </div>
+            </div>
+
+            <div class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
+                 <img src="images/heroscreen.jpg" alt="Hero Image" class="w-full h-full object-cover">
+            </div>
+
+        </section>
+
+        <!--Hero-end-->
+
+
+        <!-- Trending games are generated from js/data.js -->
+        <section id="menu-cards" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-4">Trending Games</h2>
+
+                <div class="flex flex-wrap gap-6 mt-10">
+
+                    <article
+                        class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] bg-[#151525] rounded-3xl overflow-hidden hover:shadow-xl transition">
+                        <img src="images/eldenringpicr.jpg" alt="EldenRing" class="w-full h-100 object-cover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-extrabold">Elden Ring</h3>
+                                <p class="font-bold text-[#8B5CF6]">9.5</p>
+                            </div>
+                            <p class="text-[#9CA3AF] mt-2">Genre: Souls-like, Action/RPG</p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] bg-[#151525] rounded-3xl overflow-hidden hover:shadow-xl transition">
+                        <img src="images/cppic.jpg" alt="Cyberpunk2077" class="w-full h-100 object-cover">
+
+                        <div class="p-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-extrabold">Cyberpunk 2077</h3>
+                                <p class="font-bold text-[#8B5CF6]">9.0</p>
+                            </div>
+                            <p class="text-[#9CA3AF] mt-2">Genre: Action/RPG</p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] bg-[#151525] rounded-3xl overflow-hidden hover:shadow-xl transition">
+                        <img src="images/mcpict.png" alt="Minecraft" class="w-full h-100 object-cover">
+
+                        <div class="p-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-extrabold">Minecraft</h3>
+                                <p class="font-bold text-[#8B5CF6]">9.0</p>
+                            </div>
+                            <p class="text-[#9CA3AF] mt-2">Genre: Sandbox, Survival, Action</p>
+                        </div>
+                    </article>
+        </section>
+        <!-- Trending games end -->
+
+        <!--Section-3-->
+        <section class="py-12 md:py-24 max-w-6xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        Discover by Genre
+                    </h2>
+                    <p class="text-[#9CA3AF] mt-2 text-sm sm:text-base">
+                        Find your favorite game by genre.
+                    </p>
+                </div>
+                <a href="games.html" class="hidden sm:inline-block text-sm text-[#22D3EE] hover:text-[#8B5CF6] transition">
+                    View all →
+                </a>
+            </div>
+
+            <!-- Сетка жанров: 2 колонки на мобиле, 4 на десктопе -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto px-6">
+
+                <!-- Жанр 1: RPG -->
+                <a href="games.html#rpg" class="group relative overflow-hidden rounded-2xl bg-[#151525] border border-white/5
+                  aspect-square flex items-end p-5
+                  hover:border-[#8B5CF6]/60 hover:shadow-lg hover:shadow-[#8B5CF6]/20
+                  transition-all duration-300">
+
+                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full
+                      bg-[#8B5CF6]/20 blur-3xl
+                      group-hover:bg-[#8B5CF6]/40 transition-colors duration-300"></div>
+                    <div class="relative">
+                        <span class="text-3xl">
+                            <img src="images/genrepic1.webp" alt="Action">
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-semibold mt-2">RPG</h3>
+                    </div>
+                </a>
+
+                <!-- Жанр 2: Action -->
+                <a href="games.html#action" class="group relative overflow-hidden rounded-2xl bg-[#151525] border border-white/5
+                  aspect-square flex items-end p-5
+                  hover:border-[#22D3EE]/60 hover:shadow-lg hover:shadow-[#22D3EE]/20
+                  transition-all duration-300">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full
+                      bg-[#22D3EE]/20 blur-3xl
+                      group-hover:bg-[#22D3EE]/40 transition-colors duration-300"></div>
+                    <div class="relative">
+                        <span class="text-3xl">
+                            <img src="images/genrepic2.jpg" alt="Action">
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-semibold mt-2">Action</h3>
+                    </div>
+                </a>
+
+                <!-- Жанр 3: Horror -->
+                <a href="games.html#horror" class="group relative overflow-hidden rounded-2xl bg-[#151525] border border-white/5
+                  aspect-square flex items-end p-5
+                  hover:border-[#8B5CF6]/60 hover:shadow-lg hover:shadow-[#8B5CF6]/20
+                  transition-all duration-300">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full
+                      bg-[#8B5CF6]/20 blur-3xl
+                      group-hover:bg-[#8B5CF6]/40 transition-colors duration-300"></div>
+                    <div class="relative">
+                        <span class="text-3xl">
+                            <img src="images/genrepic3.jpg" alt="Action">
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-semibold mt-2">Horror</h3>
+                    </div>
+                </a>
+
+                <!-- Жанр 4: Adventure -->
+                <a href="games.html#adventure" class="group relative overflow-hidden rounded-2xl bg-[#151525] border border-white/5
+                  aspect-square flex items-end p-5
+                  hover:border-[#22D3EE]/60 hover:shadow-lg hover:shadow-[#22D3EE]/20
+                  transition-all duration-300">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full
+                      bg-[#22D3EE]/20 blur-3xl
+                      group-hover:bg-[#22D3EE]/40 transition-colors duration-300"></div>
+                    <div class="relative">
+                        <span class="text-3xl">
+                            <img src="images/genrepic4.jpg" alt="Action">
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-semibold mt-2">Adventure</h3>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+        <!--Section-3-END-->
+
+        <!--Section-4-->
+        <section class="py-16 sm:py-20 lg:py-24 border-t border-white/5">
+            <div class="flex items-end justify-between mb-8 max-w-6xl mx-auto px-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Latest News</h2>
+                    <p class="text-[#9CA3AF] mt-2 text-sm sm:text-base">
+                        Fresh news from the world of gaming.
+                    </p>
+                </div>
+                <a href="news.html" class="text-sm text-[#22D3EE] hover:text-[#8B5CF6] transition">
+                    All news →
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto px-6">
+                <article class="lg:col-span-2 group relative overflow-hidden rounded-2xl
+                        bg-[#151525] border border-white/5
+                        hover:border-[#8B5CF6]/50 transition-all duration-300">
+                    <a href="news.html" class="block">
+                        <div class="relative aspect-[16/9] overflow-hidden">
+                            <img src="images/eldenringnewbig.jpeg" alt="Featured news" class="w-full h-full object-cover
+                       group-hover:scale-105 transition-transform duration-500" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent">
+                            </div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full
+                           bg-[#8B5CF6]/90 text-white text-xs font-semibold uppercase tracking-wider">
+                                Featured
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 text-xs text-[#9CA3AF] mb-3">
+                                <time datetime="2025-10-10">10 october 2026</time>
+                                <span>•</span>
+                                <span>Industry</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold leading-snug
+                         group-hover:text-[#8B5CF6] transition-colors">
+                                A major update for Elden Ring: Shadow of the Erdtree was released today.
+                            </h3>
+                            <p class="text-[#9CA3AF] mt-3 text-sm sm:text-base line-clamp-2">
+                                FromSoftware has released the long-awaited expansion featuring new bosses, locations,
+                                and weapons. Players are already sharing their first impressions.
+                            </p>
+                        </div>
+                    </a>
+                </article>
+
+                <div class="flex flex-col gap-6 max-w-6xl mx-auto px-6">
+                    <article class="group flex gap-4 p-4 rounded-2xl
+                          bg-[#151525] border border-white/5
+                          hover:border-[#22D3EE]/50 transition-all duration-300">
+                        <a href="news.html" class="flex gap-4 w-full">
+                            <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden">
+                                <img src="images/new1.png" alt="News thumbnail" class="w-full h-full object-cover
+                         group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <div class="flex flex-col justify-between min-w-0">
+                                <div>
+                                    <div class="text-xs text-[#9CA3AF] mb-1">
+                                        <time datetime="2025-10-09">9 oct 2026</time>
+                                    </div>
+                                    <h3 class="font-semibold leading-snug text-sm sm:text-base
+                             group-hover:text-[#22D3EE] transition-colors line-clamp-2">
+                                        Cyberpunk 2077 will receive new DLC in 2026.
+                                    </h3>
+                                </div>
+                                <span class="text-xs text-[#9CA3AF] mt-2">CD Projekt Red</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="group flex gap-4 p-4 rounded-2xl
+                          bg-[#151525] border border-white/5
+                          hover:border-[#22D3EE]/50 transition-all duration-300">
+                        <a href="news.html" class="flex gap-4 w-full">
+                            <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden">
+                                <img src="images/new2.jpg" alt="News thumbnail" class="w-full h-full object-cover
+                         group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <div class="flex flex-col justify-between min-w-0">
+                                <div>
+                                    <div class="text-xs text-[#9CA3AF] mb-1">
+                                        <time datetime="2025-10-08">8 oct 2026</time>
+                                    </div>
+                                    <h3 class="font-semibold leading-snug text-sm sm:text-base
+                             group-hover:text-[#22D3EE] transition-colors line-clamp-2">
+                                        Baldur's Gate 3: Major free update announced
+                                    </h3>
+                                </div>
+                                <span class="text-xs text-[#9CA3AF] mt-2">Larian Studios</span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!--Section-4-END-->
+
+        <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <a href="index.html" class="text-2xl font-bold">
+                            Level<span class="text-[#8B5CF6]">Up</span>
+                        </a>
+                        <p class="text-[#9CA3AF] text-sm mt-3">
+                           Your guide to the world of games.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="index.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Home</a></li>
+                            <li><a href="games.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Games</a></li>
+                            <li><a href="review.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Reviews</a></li>
+                            <li><a href="news.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">News</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Follow us</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="mailto:hello@levelup.gg"
+                                    class="text-[#9CA3AF] hover:text-[#22D3EE] transition">hello@levelup.gg</a></li>
+                            <li><a href="https://www.youtube.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">YouTube</a></li>
+                            <li><a href="https://www.instagram.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Instagram</a></li>
+                            <li><a href="https://discord.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Discord</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 text-center text-xs text-[#9CA3AF]">
+                    &copy; 2026 LevelUp. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <button id="back-to-top" type="button" aria-label="Scroll to top" title="Scroll to top" class="hidden fixed right-6 bottom-6 z-50 w-12 h-12 rounded-full bg-[#8B5CF6] text-white text-2xl shadow-lg hover:scale-105 transition">↑</button>
+</body>
+
+</html>

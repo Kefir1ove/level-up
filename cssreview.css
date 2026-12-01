@@ -1,0 +1,287 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+
+:root {
+  --bg: #0b0b14;
+  --surface: #151525;
+  --surface-hover: #1c1c30;
+  --primary: #8b5cf6;
+  --primary-hover: #7c4de0;
+  --accent: #22d3ee;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.1);
+  --good: #22c55e;
+  --bad: #ef4444;
+  --star: #f59e0b;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+ul {
+  list-style: none;
+}
+
+.page-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+main > section {
+  margin-bottom: 3.5rem;
+}
+
+h1, h2, h3 {
+  color: var(--text);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 4. ВВОДНАЯ СЕКЦИЯ */
+.intro h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+/* 5. FEATURED REVIEW (Главный обзор) */
+.featured {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .featured {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+.featured img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  max-height: 420px;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.featured h2 {
+  font-size: 2rem;
+  border: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tags span {
+  background-color: rgba(34, 211, 238, 0.1);
+  color: var(--accent);
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.featured p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.score {
+  font-size: 1.5rem;
+  color: var(--star);
+  margin-bottom: 16px;
+}
+
+.score strong {
+  font-size: 2.2rem;
+  color: var(--text);
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  background-color: rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.scores div {
+  display: flex;
+  flex-direction: column;
+}
+
+.scores dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.scores dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.review-row:hover {
+  background-color: var(--surface-hover);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.review-row img {
+  width: 70px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.review-row div {
+  flex-grow: 1;
+}
+
+.review-row h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+/* --- Missing / compatibility styles --- */
+h1, h2, h3 { font-weight: 700; }
+
+main.page-container { padding-top: 2.5rem; padding-bottom: 4rem; }
+
+.review-row h3 a:hover { color: var(--primary); }
+
+.score-box {
+  flex-shrink: 0;
+  min-width: 56px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--star);
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.review-row p:not(.score-box) { color: var(--muted); font-size: 0.95rem; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+}
+
+.box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.box h3 { font-size: 1.15rem; margin-bottom: 12px; }
+.box.good { border-top: 3px solid var(--good); }
+.box.good h3 { color: var(--good); }
+.box.bad { border-top: 3px solid var(--bad); }
+.box.bad h3 { color: var(--bad); }
+
+.box li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.box li::before { position: absolute; left: 0; font-weight: 700; }
+.box.good li::before { content: "+"; color: var(--good); }
+.box.bad li::before { content: "\2212"; color: var(--bad); }
+}
