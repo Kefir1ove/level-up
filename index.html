@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,6 +7,8 @@
     <script src="js/tailwind.js"></script>
     <script src="js/common.js" defer></script>
     <script src="js/data.js" defer></script>
+    <script src="js/sign_in.js" defer></script>
+    <link rel="stylesheet" href="css/cssreview.css">
     <title>LevelUp - Home</title>
 </head>
 
@@ -51,6 +53,10 @@
                 </li>
 
                 <li class="md:hidden">
+                    <button type="button" class="open-register border-2 border-[#8B5CF6] rounded-full px-5 py-2">Sign up</button>
+                </li>
+
+                <li class="md:hidden">
                     <a href="#footer"
                         class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
                         About us
@@ -67,6 +73,8 @@
                 class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
                 Light mode
             </button>
+
+            <button type="button" class="open-register">Sign up</button>
 
             <a href="#footer"
                 class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
@@ -344,6 +352,43 @@
         </section>
         <!--Section-4-END-->
 
+        <!--form-->
+         <div id="register-modal" class="hidden">
+            <form id="register-form" novalidate>
+                <button id="close-register" type="button" aria-label="Close">&times;</button>
+                <h2>Join LevelUp</h2>
+
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="At least 3 characters">
+                <span id="username-error"></span>
+
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="name@mail.kz">
+                <span id="email-error"></span>
+
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" placeholder="16 or older">
+                <span id="age-error"></span>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="At least 6 characters and 1 digit">
+                <span id="password-error"></span>
+
+                <label for="confirm">Repeat password</label>
+                <input id="confirm" name="confirm" type="password" placeholder="The same password">
+                <span id="confirm-error"></span>
+
+                <label for="about">About you (not required)</label>
+                <textarea id="about" name="about" rows="4" maxlength="300" placeholder="Your favourite games and genres"></textarea>
+                <span id="character-count">0 / 300</span>
+
+                <button type="submit">Sign up</button>
+                <p id="success-message"></p>
+            </form>
+        </div>
+        <!--form_END-->
+    </main>
+    
         <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
             <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -382,6 +427,7 @@
         </footer>
 
         <button id="back-to-top" type="button" aria-label="Scroll to top" title="Scroll to top" class="hidden fixed right-6 bottom-6 z-50 w-12 h-12 rounded-full bg-[#8B5CF6] text-white text-2xl shadow-lg hover:scale-105 transition">↑</button>
+       
 </body>
 
 </html>

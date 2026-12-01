@@ -88,6 +88,7 @@ h2 {
   align-items: start;
 }
 
+
 @media (min-width: 768px) {
   .featured {
     grid-template-columns: 300px 1fr;
@@ -284,4 +285,152 @@ main.page-container { padding-top: 2.5rem; padding-bottom: 4rem; }
 .box li::before { position: absolute; left: 0; font-weight: 700; }
 .box.good li::before { content: "+"; color: var(--good); }
 .box.bad li::before { content: "\2212"; color: var(--bad); }
+
+
+/* ============================================================
+   Registration window (index.html)
+   JavaScript only adds / removes the class "hidden" on #register-modal.
+   Do not set "display" on #register-modal, or "hidden" will stop working.
+   ============================================================ */
+
+/* the dark background over the whole page */
+#register-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.7);
+  overflow-y: auto;
+  padding: 40px 16px;
+}
+
+/* the box with the form */
+#register-form {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#register-form h2 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+  padding: 0;
+  border: none;
+}
+
+#register-form label {
+  margin-top: 8px;
+}
+
+#register-form input,
+#register-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(156, 163, 175, 0.5);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+#register-form input:focus,
+#register-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* error messages under the fields */
+#register-form span {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  color: #f87171;
+}
+
+/* the counter "0 / 300" is grey, red near the limit */
+#register-form #character-count {
+  color: var(--muted);
+}
+
+#register-form #character-count.text-red-400 {
+  color: #f87171;
+}
+
+#register-form button[type="submit"] {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border: 1px solid var(--primary);
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#register-form button[type="submit"]:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+#success-message {
+  font-weight: 600;
+  color: var(--good);
+}
+
+/* the × button in the corner */
+#close-register {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#close-register:hover {
+  color: #fff;
+}
+
+/* the "Sign up" buttons in the header look like "Light mode" */
+.open-register {
+  border: 2px solid var(--primary);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.open-register:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* light theme (common.js adds the class "light-theme" to <body>) */
+body.light-theme #register-form {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.light-theme #register-form input,
+body.light-theme #register-form textarea {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* LIGHT MODE */
+body.light-theme {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --surface-light: #e5e7eb;
+    --text: #111827;
+    --muted: #4b5563;
+    --border: #d1d5db;
+
+    background: var(--bg);
+    color: var(--text);
+}
 }

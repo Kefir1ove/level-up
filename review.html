@@ -5,35 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reviews | LevelUp</title>
   <link rel="stylesheet" href="css/cssreview.css">
-    <script src="js/tailwind.js"></script>
+  <script src="js/tailwind.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/sign_in.js" defer></script>
+    
 </head>
 <body>
-    <header class="sticky top-0 z-40 bg-[#151525] border-b">
-        <div class="max-w-6xl mx-auto px-6 h-16 md:h-20 flex flex-row justify-between items-center">
-            <a href="index.html">
-                <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+<header class="sticky top-0 z-40 bg-[#151525] border-b">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex flex-row items-center justify-between relative">
+
+        <!-- Logo: Left -->
+        <a href="index.html" class="shrink-0">
+            <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+        </a>
+
+        <!-- Burger button: Mobile -->
+        <button id="burger-button" class="md:hidden text-3xl cursor-pointer" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+        ☰
+        </button>
+
+        <!-- Navigation: Center -->
+        <nav id="main-navigation"
+            class="hidden absolute top-full left-0 w-full bg-[#151525] border-b md:border-0 md:static md:block md:w-auto md:flex-1">
+
+            <ul class="flex flex-col md:flex-row items-center justify-center gap-6 py-5 md:py-0">
+
+                <li>
+                    <a href="games.html" class="hover:text-[#8B5CF6] transition">Games</a>
+                </li>
+
+                <li>
+                    <a href="review.html" class="hover:text-[#8B5CF6] transition">Reviews</a>
+                </li>
+
+                <li>
+                    <a href="news.html" class="hover:text-[#8B5CF6] transition">News</a>
+                </li>
+
+                <!-- Mobile buttons -->
+                <li class="md:hidden">
+                    <button id="theme-toggle-mobile" type="button"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        Light mode
+                    </button>
+                </li>
+
+                <li class="md:hidden">
+                    <button type="button" class="open-register">Sign up</button>
+                </li>
+
+                <li class="md:hidden">
+                    <a href="#footer"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        About us
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Right buttons: Desktop -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+
+            <button id="theme-toggle" type="button"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                Light mode
+            </button>
+
+            <button type="button" class="open-register border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">Sign up</button>
+
+            <a href="#footer"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                About us
             </a>
-
-            <input type="checkbox" id="menu" class="peer hidden">   
-            <label for="menu" class="md:hidden text-3xl cursor-pointer">☰</label>
-
-            <nav
-                class="hidden peer-checked:block md:block absolute md:static top-full left-0 w-full md:w-auto bg-[#151525] border-b md:border-0 font-medium mx-auto">
-                <ul class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 px-6 md:px-0 py-4 md:py-0">
-                    <li><a href="games.html" class="hover:text-[#8B5CF6]">Games</a></li>
-                    <li><a href="review.html" class="hover:text-[#8B5CF6]">Reviews</a></li>
-                    <li><a href="news.html" class="hover:text-[#8B5CF6]">News</a></li>
-                </ul>
-            </nav>
-
-            <div
-                class="border-2 border-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-[#fff] transition font-bold px-8 py-4 rounded-full">
-                <a href="#footer">About us</a>
-            </div>
 
         </div>
 
-    </header>
+    </div>
+</header>
 
   <main class="page-container">
 
@@ -121,7 +170,44 @@
       </div>
     </section>
 
+              <!--form-->
+         <div id="register-modal" class="hidden">
+            <form id="register-form" novalidate>
+                <button id="close-register" type="button" aria-label="Close">&times;</button>
+                <h2>Join LevelUp</h2>
+
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="At least 3 characters">
+                <span id="username-error"></span>
+
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="name@mail.kz">
+                <span id="email-error"></span>
+
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" placeholder="16 or older">
+                <span id="age-error"></span>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="At least 6 characters and 1 digit">
+                <span id="password-error"></span>
+
+                <label for="confirm">Repeat password</label>
+                <input id="confirm" name="confirm" type="password" placeholder="The same password">
+                <span id="confirm-error"></span>
+
+                <label for="about">About you (not required)</label>
+                <textarea id="about" name="about" rows="4" maxlength="300" placeholder="Your favourite games and genres"></textarea>
+                <span id="character-count">0 / 300</span>
+
+                <button type="submit">Sign up</button>
+                <p id="success-message"></p>
+            </form>
+        </div>
+        <!--form_END-->
+
   </main>
+
 
         <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
             <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">

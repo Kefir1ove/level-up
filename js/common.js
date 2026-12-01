@@ -17,14 +17,15 @@ document.addEventListener("DOMContentLoaded", () => {
             navigation.classList.toggle("hidden");
             burgerButton.setAttribute("aria-expanded", String(!isOpen));
         });
-
-        navigation.querySelectorAll("a").forEach((link) => {
+            navigation.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
                 navigation.classList.add("hidden");
                 burgerButton.setAttribute("aria-expanded", "false");
             });
         });
-    }
+    }    
+
+
 
     // Apply theme
     function applyTheme(isLight) {
