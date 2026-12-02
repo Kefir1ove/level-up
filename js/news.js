@@ -1,11 +1,7 @@
-// ============================================================
-// Feature 1: Sort the news cards by date (newest / oldest first)
-// The cards are created from the newsItems array (js/data.js).
-// ============================================================
 const newsList = document.getElementById("news-list");
 const sortSelect = document.getElementById("news-sort");
 
-// "2026-10-13" -> "13 Oct 2026"
+
 function formatDate(isoDate) {
   return new Date(isoDate).toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -15,7 +11,6 @@ function formatDate(isoDate) {
   });
 }
 
-// Builds one news card with createElement (same look as the old HTML card)
 function createNewsCard(item) {
   const card = document.createElement("article");
   card.className =
@@ -49,7 +44,6 @@ function createNewsCard(item) {
   return card;
 }
 
-// Clears the list and draws the given cards; shows a message if the array is empty
 function renderNews(items) {
   newsList.replaceChildren();
 
@@ -64,7 +58,6 @@ function renderNews(items) {
   items.forEach((item) => newsList.append(createNewsCard(item)));
 }
 
-// Returns a NEW sorted array (the original newsItems stays unchanged)
 function sortByDate(items, direction) {
   return [...items].sort((a, b) => {
     const difference = new Date(a.date) - new Date(b.date);
@@ -77,14 +70,10 @@ function handleSortChange() {
 }
 
 sortSelect.addEventListener("change", handleSortChange);
-handleSortChange(); // first render: newest first
+handleSortChange(); 
 
 
-// ============================================================
-// Feature 2: Countdown timer to the next upcoming release
-// Release dates are read from data-release in the table rows.
-// Updates every second: days, hours, minutes, seconds.
-// ============================================================
+
 const releaseRows = document.querySelectorAll("#releases-body tr[data-release]");
 const countdownTitle = document.getElementById("countdown-title");
 const countdownTimer = document.getElementById("countdown-timer");
@@ -93,7 +82,7 @@ const hoursElement = document.getElementById("cd-hours");
 const minutesElement = document.getElementById("cd-minutes");
 const secondsElement = document.getElementById("cd-seconds");
 
-// Finds the closest release that is still in the future (or null)
+
 function getNextRelease() {
   const now = Date.now();
   let next = null;
@@ -108,7 +97,7 @@ function getNextRelease() {
   return next;
 }
 
-// 5 -> "05"
+
 function padNumber(number) {
   return String(number).padStart(2, "0");
 }
@@ -137,5 +126,5 @@ function updateCountdown() {
   secondsElement.textContent = padNumber(seconds);
 }
 
-updateCountdown(); // show the time immediately, without waiting 1 second
+updateCountdown(); 
 setInterval(updateCountdown, 1000);
