@@ -44,7 +44,6 @@ const newsItems = [
     image: "images/news-5.jpg",
     alt: "Gears of War E-Day"
   },
-  // The three items below are examples: you can replace the text with your own.
   {
     id: 6,
     title: "Final Fantasy Resonance Gets a Release Trailer",
