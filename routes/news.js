@@ -1,4 +1,4 @@
-/ Routes for the news cards: GET, POST and DELETE /api/news
+// Routes for the news cards: GET, POST and DELETE /api/news
 const express = require("express");
 const pool = require("../db");
 
@@ -67,7 +67,7 @@ router.post("/", async (req, res, next) => {
   }
 
   const { title, category, date, text, image } = req.body;
-  // If alt is not given, use the title as the alt text
+  // Еслми alt не передан или пустой, используем title в качестве alt
   const alt = req.body.alt && req.body.alt.trim() !== "" ? req.body.alt.trim() : title.trim();
 
   try {
@@ -86,7 +86,6 @@ router.post("/", async (req, res, next) => {
 // DELETE /api/news/:id -> 204, or 404 + { error }
 router.delete("/:id", async (req, res, next) => {
   const id = Number(req.params.id);
-  // ids are INTEGER in the database: anything else cannot exist
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
     return res.status(404).json({ error: "News not found" });
   }
