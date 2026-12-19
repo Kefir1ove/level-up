@@ -1,4 +1,4 @@
-const pool = require("../db");
+const path = require("path");
 const express = require("express");
 
 const newsRouter = require("./routes/news");
@@ -10,12 +10,7 @@ app.use(express.json());
 
 app.use("/api/registrations", require("./routes/registrations"));
 // ... роутер новостей ...
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: "Server error" });
-});
-
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 // API routes
 app.use("/api/news", newsRouter);

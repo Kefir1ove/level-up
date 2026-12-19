@@ -1,9 +1,8 @@
 const newsList = document.getElementById("news-list");
 const sortSelect = document.getElementById("news-sort");
 
-
 function formatDate(isoDate) {
-  return new Date(isoDate).toLocaleDateString("en-GB", {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -20,7 +19,7 @@ function createNewsCard(item) {
 
   const image = document.createElement("img");
   image.src = item.image;
-  image.alt = item.alt;
+  image.alt = item.alt || item.title;
   image.className = "w-full md:w-64 lg:w-80 xl:w-full";
 
   const body = document.createElement("div");
@@ -44,20 +43,6 @@ function createNewsCard(item) {
   return card;
 }
 
-function renderNews(items) {
-  newsList.replaceChildren();
-
-  if (items.length === 0) {
-    const message = document.createElement("p");
-    message.className = "text-[#9CA3AF]";
-    message.textContent = "No news found.";
-    newsList.append(message);
-    return;
-  }
-
-  items.forEach((item) => newsList.append(createNewsCard(item)));
-}
-
 function sortByDate(items, direction) {
   return [...items].sort((a, b) => {
     const difference = new Date(a.date) - new Date(b.date);
@@ -65,66 +50,36 @@ function sortByDate(items, direction) {
   });
 }
 
-function handleSortChange() {
-  renderNews(sortByDate(fetch("/api/news"), sortSelect.value));
-}
+function renderNews(items) {
+  newsList.replaceChildren();
+  const sortedItems = sortByDate(items, sortSelect.value);
 
-sortSelect.addEventListener("change", handleSortChange);
-handleSortChange(); 
-
-
-
-const releaseRows = document.querySelectorAll("#releases-body tr[data-release]");
-const countdownTitle = document.getElementById("countdown-title");
-const countdownTimer = document.getElementById("countdown-timer");
-const daysElement = document.getElementById("cd-days");
-const hoursElement = document.getElementById("cd-hours");
-const minutesElement = document.getElementById("cd-minutes");
-const secondsElement = document.getElementById("cd-seconds");
-
-
-function getNextRelease() {
-  const now = Date.now();
-  let next = null;
-
-  releaseRows.forEach((row) => {
-    const time = new Date(row.dataset.release).getTime();
-    if (time > now && (next === null || time < next.time)) {
-      next = { time: time, title: row.cells[1].textContent.trim() };
-    }
-  });
-
-  return next;
-}
-
-
-function padNumber(number) {
-  return String(number).padStart(2, "0");
-}
-
-function updateCountdown() {
-  const next = getNextRelease();
-
-  if (next === null) {
-    countdownTitle.textContent = "No upcoming releases";
-    countdownTimer.classList.add("hidden");
+  if (sortedItems.length === 0) {
+    const message = document.createElement("p");
+    message.className = "text-[#9CA3AF]";
+    message.textContent = "No news found.";
+    newsList.append(message);
     return;
   }
 
-  countdownTimer.classList.remove("hidden");
-  countdownTitle.textContent = next.title;
-
-  const totalSeconds = Math.floor((next.time - Date.now()) / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  daysElement.textContent = padNumber(days);
-  hoursElement.textContent = padNumber(hours);
-  minutesElement.textContent = padNumber(minutes);
-  secondsElement.textContent = padNumber(seconds);
+  sortedItems.forEach((item) => newsList.append(createNewsCard(item)));
 }
 
-updateCountdown(); 
-setInterval(updateCountdown, 1000);
+async function loadNews() {
+  // On localhost, prefer live news from Express/PostgreSQL.
+  // GitHub Pages has no Node.js API, so use the bundled static data instead.
+  try {
+    const response = await fetch("/api/news");
+    if (!response.ok) throw new Error(`News API returned ${response.status}`);
+
+    const items = await response.json();
+    if (!Array.isArray(items)) throw new Error("Invalid news response");
+    renderNews(items);
+  } catch (error) {
+    console.info("News API is unavailable; showing the static news list.", error);
+    renderNews(Array.isArray(newsItems) ? newsItems : []);
+  }
+}
+
+sortSelect.addEventListener("change", loadNews);
+loadNews();
