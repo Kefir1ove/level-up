@@ -66,7 +66,7 @@ function sortByDate(items, direction) {
 }
 
 function handleSortChange() {
-  renderNews(sortByDate(newsItems, sortSelect.value));
+  renderNews(sortByDate(fetch("/api/news"), sortSelect.value));
 }
 
 sortSelect.addEventListener("change", handleSortChange);

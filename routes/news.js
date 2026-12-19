@@ -51,7 +51,7 @@ function validateNews(body) {
 router.get("/", async (req, res, next) => {
   try {
     const result = await pool.query(
-      'SELECT ${COLUMNS} FROM news ORDER BY published_at DESC, id DESC'
+      `SELECT ${COLUMNS} FROM news ORDER BY published_at DESC, id DESC`
     );
     res.status(200).json(result.rows);
   } catch (err) {
