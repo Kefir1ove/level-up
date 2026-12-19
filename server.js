@@ -1,18 +1,25 @@
-require("dotenv").config({ quiet: true });
+const pool = require("../db");
 const express = require("express");
 
 const newsRouter = require("./routes/news");
-const registrationsRouter = require("./routes/registrations");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+app.use("/api/registrations", require("./routes/registrations"));
+// ... роутер новостей ...
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Server error" });
+});
+
 app.use(express.static("public"));
 
 // API routes
 app.use("/api/news", newsRouter);
-app.use("/api/registrations", registrationsRouter);
+
 
 
 
