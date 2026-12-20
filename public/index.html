@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="js/tailwind.js"></script>
     <script src="js/common.js" defer></script>
-    <script src="js/data.js" defer></script>
     <script src="js/sign_in.js" defer></script>
     <link rel="stylesheet" href="css/cssreview.css">
     <title>LevelUp - Home</title>
@@ -109,7 +108,7 @@
             </div>
 
             <div class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-                 <img src="images/heroscreen.jpg" alt="Hero Image" class="w-full h-full object-cover">
+                 <img src="images/heroscreen.jpg" alt="Gaming scene from the LevelUp hero banner" class="w-full h-full object-cover">
             </div>
 
         </section>
@@ -117,7 +116,7 @@
         <!--Hero-end-->
 
 
-        <!-- Trending games are generated from js/data.js -->
+        <!-- Trending games -->
         <section id="menu-cards" class="py-16 md:py-24">
             <div class="max-w-6xl mx-auto px-6">
 
@@ -162,6 +161,9 @@
                             <p class="text-[#9CA3AF] mt-2">Genre: Sandbox, Survival, Action</p>
                         </div>
                     </article>
+
+                </div>
+            </div>
         </section>
         <!-- Trending games end -->
 
@@ -195,7 +197,7 @@
                       group-hover:bg-[#8B5CF6]/40 transition-colors duration-300"></div>
                     <div class="relative">
                         <span class="text-3xl">
-                            <img src="images/genrepic1.webp" alt="Action">
+                            <img src="images/genrepic1.webp" alt="RPG genre">
                         </span>
                         <h3 class="text-lg sm:text-xl font-semibold mt-2">RPG</h3>
                     </div>
@@ -211,7 +213,7 @@
                       group-hover:bg-[#22D3EE]/40 transition-colors duration-300"></div>
                     <div class="relative">
                         <span class="text-3xl">
-                            <img src="images/genrepic2.jpg" alt="Action">
+                            <img src="images/genrepic2.jpg" alt="Action genre">
                         </span>
                         <h3 class="text-lg sm:text-xl font-semibold mt-2">Action</h3>
                     </div>
@@ -227,7 +229,7 @@
                       group-hover:bg-[#8B5CF6]/40 transition-colors duration-300"></div>
                     <div class="relative">
                         <span class="text-3xl">
-                            <img src="images/genrepic3.jpg" alt="Action">
+                            <img src="images/genrepic3.jpg" alt="Horror genre">
                         </span>
                         <h3 class="text-lg sm:text-xl font-semibold mt-2">Horror</h3>
                     </div>
@@ -243,7 +245,7 @@
                       group-hover:bg-[#22D3EE]/40 transition-colors duration-300"></div>
                     <div class="relative">
                         <span class="text-3xl">
-                            <img src="images/genrepic4.jpg" alt="Action">
+                            <img src="images/genrepic4.jpg" alt="Adventure genre">
                         </span>
                         <h3 class="text-lg sm:text-xl font-semibold mt-2">Adventure</h3>
                     </div>
@@ -273,8 +275,8 @@
                         hover:border-[#8B5CF6]/50 transition-all duration-300">
                     <a href="news.html" class="block">
                         <div class="relative aspect-[16/9] overflow-hidden">
-                            <img src="images/eldenringnewbig.jpeg" alt="Featured news" class="w-full h-full object-cover
-                       group-hover:scale-105 transition-transform duration-500" />
+                            <img src="images/eldenringnewbig.jpeg" alt="Elden Ring featured news" class="w-full h-full object-cover
+                       group-hover:scale-105 transition-transform duration-500">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent">
                             </div>
@@ -285,7 +287,7 @@
                         </div>
                         <div class="p-6">
                             <div class="flex items-center gap-3 text-xs text-[#9CA3AF] mb-3">
-                                <time datetime="2025-10-10">10 october 2026</time>
+                                <time datetime="2026-10-10">10 October 2026</time>
                                 <span>•</span>
                                 <span>Industry</span>
                             </div>
@@ -307,13 +309,13 @@
                           hover:border-[#22D3EE]/50 transition-all duration-300">
                         <a href="news.html" class="flex gap-4 w-full">
                             <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden">
-                                <img src="images/new1.png" alt="News thumbnail" class="w-full h-full object-cover
-                         group-hover:scale-105 transition-transform duration-500" />
+                                <img src="images/new1.png" alt="Cyberpunk 2077 DLC news" class="w-full h-full object-cover
+                         group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="flex flex-col justify-between min-w-0">
                                 <div>
                                     <div class="text-xs text-[#9CA3AF] mb-1">
-                                        <time datetime="2025-10-09">9 oct 2026</time>
+                                        <time datetime="2026-10-09">9 Oct 2026</time>
                                     </div>
                                     <h3 class="font-semibold leading-snug text-sm sm:text-base
                              group-hover:text-[#22D3EE] transition-colors line-clamp-2">
@@ -330,13 +332,13 @@
                           hover:border-[#22D3EE]/50 transition-all duration-300">
                         <a href="news.html" class="flex gap-4 w-full">
                             <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden">
-                                <img src="images/new2.jpg" alt="News thumbnail" class="w-full h-full object-cover
-                         group-hover:scale-105 transition-transform duration-500" />
+                                <img src="images/new2.jpg" alt="Baldur's Gate 3 update news" class="w-full h-full object-cover
+                         group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="flex flex-col justify-between min-w-0">
                                 <div>
                                     <div class="text-xs text-[#9CA3AF] mb-1">
-                                        <time datetime="2025-10-08">8 oct 2026</time>
+                                        <time datetime="2026-10-08">8 Oct 2026</time>
                                     </div>
                                     <h3 class="font-semibold leading-snug text-sm sm:text-base
                              group-hover:text-[#22D3EE] transition-colors line-clamp-2">
@@ -426,7 +428,6 @@
             </div>
         </footer>
 
-                    
         <button id="back-to-top" type="button" aria-label="Scroll to top" title="Scroll to top" class="hidden fixed right-6 bottom-6 z-50 w-12 h-12 rounded-full bg-[#8B5CF6] text-white text-2xl shadow-lg hover:scale-105 transition">↑</button>
        
 </body>

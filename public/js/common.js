@@ -69,6 +69,11 @@
     applyTheme(savedTheme === "light");
     updateThemeButton();
 
+    // Cards added later by JavaScript (news.js) get the current theme too
+    document.addEventListener("levelup:content-changed", () => {
+        applyTheme(body.classList.contains("light-theme"));
+    });
+
     // Theme buttons
     themeButtons.forEach((button) => {
         if (button) {
