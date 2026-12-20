@@ -1,0 +1,75 @@
+/* Admin page. Colors come from the variables in cssreview.css,
+   so the light theme works here too. */
+
+#news-form {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+}
+
+#news-form label {
+  margin-top: 8px;
+}
+
+#news-form input,
+#news-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(156, 163, 175, 0.5);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+#news-form input:focus,
+#news-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+#news-form .button {
+  justify-self: start;
+  margin-top: 12px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* "Loading…", "No news yet." and errors */
+.status {
+  color: var(--muted);
+}
+
+.status:not(:empty) {
+  margin-bottom: 12px;
+}
+
+.status.error {
+  color: #f87171;
+}
+
+/* long names and emails must not break the row */
+.review-row div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--bad);
+  border-radius: 8px;
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.delete-button:hover:not(:disabled) {
+  background: var(--bad);
+  color: #fff;
+}
