@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin | LevelUp</title>
+  <link rel="stylesheet" href="css/cssreview.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/tailwind.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+<header class="sticky top-0 z-40 bg-[#151525] border-b">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex flex-row items-center justify-between relative">
+
+        <!-- Logo: Left -->
+        <a href="index.html" class="shrink-0">
+            <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
+        </a>
+
+        <!-- Burger button: Mobile -->
+        <button id="burger-button" class="md:hidden text-3xl cursor-pointer" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+        ☰
+        </button>
+
+        <!-- Navigation: Center -->
+        <nav id="main-navigation"
+            class="hidden absolute top-full left-0 w-full bg-[#151525] border-b md:border-0 md:static md:block md:w-auto md:flex-1">
+
+            <ul class="flex flex-col md:flex-row items-center justify-center gap-6 py-5 md:py-0">
+
+                <li>
+                    <a href="games.html" class="hover:text-[#8B5CF6] transition">Games</a>
+                </li>
+
+                <li>
+                    <a href="review.html" class="hover:text-[#8B5CF6] transition">Reviews</a>
+                </li>
+
+                <li>
+                    <a href="news.html" class="hover:text-[#8B5CF6] transition">News</a>
+                </li>
+
+                <!-- Mobile buttons -->
+                <li class="md:hidden">
+                    <button id="theme-toggle-mobile" type="button"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        Light mode
+                    </button>
+                </li>
+
+                <li class="md:hidden">
+                    <a href="#footer"
+                        class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
+                        About us
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Right buttons: Desktop -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+
+            <button id="theme-toggle" type="button"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                Light mode
+            </button>
+
+            <a href="#footer"
+                class="border-2 border-[#8B5CF6] rounded-full px-4 py-2 font-bold hover:bg-[#8B5CF6] hover:text-white transition">
+                About us
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+  <main class="page-container">
+
+    <section class="intro">
+      <h1>Admin page</h1>
+    </section>
+
+    <!-- 1. Registrations: GET /api/registrations -->
+    <section aria-labelledby="registrations-title">
+      <h2 id="registrations-title">Registrations</h2>
+      <p id="registrations-status" class="status" role="status"></p>
+      <ul id="registrations-list" class="review-list"></ul>
+    </section>
+
+    <!-- 2. New story: POST /api/news -->
+    <section aria-labelledby="add-title">
+      <h2 id="add-title">Add news</h2>
+      <form id="news-form" class="box">
+        <label for="news-title">Title</label>
+        <input id="news-title" type="text" maxlength="120" required>
+
+        <label for="news-category">Category</label>
+        <input id="news-category" type="text" maxlength="50" placeholder="RPG, Horror, Racing…" required>
+
+        <label for="news-date">Date</label>
+        <input id="news-date" type="date" required>
+
+        <label for="news-text">Text</label>
+        <textarea id="news-text" rows="4" maxlength="1000" required></textarea>
+
+        <label for="news-image">Image</label>
+        <input id="news-image" type="text" value="images/featured.jpg" required>
+
+        <button type="submit" class="button">Add news</button>
+        <p id="form-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 3. News: GET /api/news and DELETE /api/news/:id -->
+    <section aria-labelledby="news-list-title">
+      <h2 id="news-list-title">News</h2>
+      <p id="news-status" class="status" role="status"></p>
+      <ul id="news-list" class="review-list"></ul>
+    </section>
+
+  </main>
+
+        <footer id="footer" class="bg-[#151525] border-t border-white/5 mt-16">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <a href="index.html" class="text-2xl font-bold">
+                            Level<span class="text-[#8B5CF6]">Up</span>
+                        </a>
+                        <p class="text-[#9CA3AF] text-sm mt-3">
+                           Your guide to the world of games.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="index.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Home</a></li>
+                            <li><a href="games.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Games</a></li>
+                            <li><a href="review.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Reviews</a></li>
+                            <li><a href="news.html" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">News</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Follow us</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="mailto:hello@levelup.gg"
+                                    class="text-[#9CA3AF] hover:text-[#22D3EE] transition">hello@levelup.gg</a></li>
+                            <li><a href="https://www.youtube.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">YouTube</a></li>
+                            <li><a href="https://www.instagram.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Instagram</a></li>
+                            <li><a href="https://discord.com/" class="text-[#9CA3AF] hover:text-[#22D3EE] transition">Discord</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 text-center text-xs text-[#9CA3AF]">
+                    &copy; 2026 LevelUp. All rights reserved.
+                </div>
+            </div>
+        </footer>
+</body>
+</html>
