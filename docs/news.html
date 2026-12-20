@@ -155,29 +155,58 @@
       </article>
     </section>
 
-    <section id="latest-news" aria-labelledby="latest-title" class="mt-12 md:mt-16">
 
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h2 id="latest-title" class="text-2xl md:text-3xl font-bold">
-          Latest News
-        </h2>
+<section id="latest-news" aria-labelledby="latest-title" class="mt-12 md:mt-16">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
 
-        <label class="flex items-center gap-3 text-sm text-[#9CA3AF]">
-          Sort by
-          <select id="news-sort"
-                  class="bg-[#151525] text-[#F3F4F6]
-                         border border-[#9CA3AF]/20
-                         focus:border-[#22D3EE] outline-none
-                         rounded-lg px-4 py-2 cursor-pointer">
-            <option value="newest">Date: newest first</option>
-            <option value="oldest">Date: oldest first</option>
-          </select>
-        </label>
-      </div>
+    <h2 id="latest-title" class="text-2xl md:text-3xl font-bold">
+      Latest News
+    </h2>
 
-      <!-- Cards are created by js/news.js from the array in js/data.js -->
-      <div id="news-list" class="flex flex-col xl:grid xl:grid-cols-4 gap-6 mt-6"></div>
-    </section>
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+
+      <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+        Search by title
+        <input id="news-search" type="search"
+               placeholder="Type a title…"
+               autocomplete="off"
+               class="bg-[#151525] text-[#F3F4F6]
+                      border border-[#9CA3AF]/20
+                      focus:border-[#22D3EE] outline-none
+                      rounded-lg px-4 py-2 w-full sm:w-56">
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+        Category
+        <select id="news-category"
+                class="bg-[#151525] text-[#F3F4F6]
+                       border border-[#9CA3AF]/20
+                       focus:border-[#22D3EE] outline-none
+                       rounded-lg px-4 py-2 cursor-pointer w-full sm:w-48">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+        Sort by
+        <select id="news-sort"
+                class="bg-[#151525] text-[#F3F4F6]
+                       border border-[#9CA3AF]/20
+                       focus:border-[#22D3EE] outline-none
+                       rounded-lg px-4 py-2 cursor-pointer w-full sm:w-52">
+          <option value="newest">Date: newest first</option>
+          <option value="oldest">Date: oldest first</option>
+        </select>
+      </label>
+
+    </div>
+  </div>
+
+  <div id="news-list"
+       class="flex flex-col xl:grid xl:grid-cols-4 gap-6 mt-6">
+  </div>
+</section>
+
 
     <section id="upcoming-releases" aria-labelledby="releases-title" class="mt-12 md:mt-16">
 
