@@ -1,7 +1,7 @@
 // ============================================================
-// Extra · Modal window for registration
-// The "Sign up" buttons open the window.
-// It closes with the × button, a click outside the box and the Esc key.
+// Окно регистрации
+// Кнопки «Sign up» открывают окно.
+// Закрыть можно крестиком ×, кликом мимо окна или клавишей Esc.
 // ============================================================
 document.addEventListener("DOMContentLoaded", () => {
 const registerModal = document.querySelector("#register-modal");
@@ -11,29 +11,29 @@ const mainNavigation = document.querySelector("#main-navigation");
 
 function openModal() {
   registerModal.classList.remove("hidden");
-  mainNavigation.classList.add("hidden");   // close the burger menu on the phone
+  mainNavigation.classList.add("hidden");   // закрываем бургер-меню на телефоне
 }
 
 function closeModal() {
   registerModal.classList.add("hidden");
 }
 
-// every "Sign up" button (desktop and phone) opens the window
+// на каждую кнопку «Sign up» вешаем открытие окна
 openButtons.forEach((button) => {
   button.addEventListener("click", openModal);
 });
 
-// the × button
+// крестик ×
 closeButton.addEventListener("click", closeModal);
 
-// a click on the dark background (not on the white box)
+// клик по тёмному фону, а не по самому окну
 registerModal.addEventListener("click", (e) => {
   if (e.target === registerModal) {
     closeModal();
   }
 });
 
-// the Esc key
+// клавиша Esc
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeModal();
@@ -42,9 +42,9 @@ document.addEventListener("keydown", (e) => {
 
 
 // ============================================================
-// Extra · Character counter
-// While the visitor types in "About you", it shows "35 / 300".
-// Near the limit (more than 270) the counter turns red.
+// Счётчик символов
+// Показывает, сколько символов написано в поле «About you»: 35 / 300.
+// Если больше 270, счётчик становится красным.
 // ============================================================
 
 const aboutInput = document.querySelector("#about");
@@ -61,12 +61,12 @@ function updateCounter() {
   }
 }
 
-// "input" fires on every key
+// событие input срабатывает при каждом изменении текста
 aboutInput.addEventListener("input", updateCounter);
 
 
 // ============================================================
-// R4  Registration form
+// Форма регистрации: проверка и отправка на сервер
 // ============================================================
 
 const form = document.querySelector("#register-form");
@@ -85,7 +85,7 @@ const confirmError = document.querySelector("#confirm-error");
 const successMessage = document.querySelector("#success-message");
 const submitButton = form.querySelector('button[type="submit"]');
 
-// one message under the button: green = success, red = error
+// показывает сообщение под кнопкой: зелёное = успех, красное = ошибка
 function showMessage(text, isError) {
   successMessage.textContent = text;
   successMessage.classList.toggle("error", isError);
@@ -94,15 +94,15 @@ function showMessage(text, isError) {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  // read the values; trim() removes spaces, so "   " counts as empty
+  // берём данные из полей; trim() убирает пробелы по краям
   const username = usernameInput.value.trim();
   const email = emailInput.value.trim();
-  const age = Number(ageInput.value);   // the text "17" → the number 17
+  const age = Number(ageInput.value);   // превращаем текст в число
   const password = passwordInput.value;
   const confirm = confirmInput.value;
   const about = aboutInput.value.trim();
 
-  // remove the old messages
+  // убираем старые сообщения
   usernameError.textContent = "";
   emailError.textContent = "";
   ageError.textContent = "";
@@ -112,7 +112,7 @@ form.addEventListener("submit", async (e) => {
 
   let hasError = false;
 
-  // username: not empty, at least 3 characters
+  // имя: не пустое, минимум 3 символа
   if (username === "") {
     usernameError.textContent = "Please enter a username.";
     hasError = true;
@@ -121,7 +121,7 @@ form.addEventListener("submit", async (e) => {
     hasError = true;
   }
 
-  // email: not empty and must have "@" and "."
+  // почта: не пустая, есть @ и точка
   if (email === "") {
     emailError.textContent = "Please enter your email.";
     hasError = true;
@@ -130,7 +130,7 @@ form.addEventListener("submit", async (e) => {
     hasError = true;
   }
 
-  // age: our topic check — the site is for players 16+
+  // возраст: сайт для игроков от 16 лет
   if (ageInput.value === "") {
     ageError.textContent = "Please enter your age.";
     hasError = true;
@@ -139,8 +139,8 @@ form.addEventListener("submit", async (e) => {
     hasError = true;
   }
 
-  // password: at least 6 characters and at least one digit
-  // /\d/ means "one digit" (like in the pattern attribute, week 11)
+  // пароль: минимум 6 символов и хотя бы одна цифра
+  // /\d/ означает «одна цифра»
   if (password.length < 6) {
     passwordError.textContent = "The password must have at least 6 characters.";
     hasError = true;
@@ -149,7 +149,7 @@ form.addEventListener("submit", async (e) => {
     hasError = true;
   }
 
-  // repeat password: must be the same
+  // повтор пароля: должен совпадать с паролем
   if (confirm === "") {
     confirmError.textContent = "Please repeat the password.";
     hasError = true;
@@ -158,24 +158,25 @@ form.addEventListener("submit", async (e) => {
     hasError = true;
   }
 
-  // there are mistakes → stop here
+  // есть ошибки: дальше не идём, на сервер ничего не отправляем
   if (hasError) {
     return;
   }
 
-  // everything is correct → send the data to the server
-  submitButton.disabled = true;   // no double clicks
+  // ошибок нет: отправляем данные на сервер
+  submitButton.disabled = true;   // чтобы не нажали два раза
   showMessage("Sending…", false);
 
   try {
-    // the password is NOT sent
+    // POST = отправить данные; await = ждём ответ сервера
+    // пароль НЕ отправляем
     const response = await fetch("/api/registrations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, email, age, about })
     });
 
-    // the server answered with an error → show its text from the field "error"
+    // сервер ответил ошибкой: показываем её текст из поля error
     if (!response.ok) {
       const data = await response.json();
       showMessage(data.error, true);
@@ -183,10 +184,10 @@ form.addEventListener("submit", async (e) => {
     }
 
     showMessage(`Welcome, ${username}! You are registered on LevelUp.`, false);
-    form.reset();     // clear all fields
-    updateCounter();  // the counter shows "0 / 300" again
+    form.reset();     // очищаем форму
+    updateCounter();  // счётчик снова 0 / 300
   } catch (error) {
-    // there is no answer: the server is off or there is no internet
+    // сервер не ответил: он выключен или нет интернета
     showMessage("The server is not available now. Please try again later.", true);
   } finally {
     submitButton.disabled = false;

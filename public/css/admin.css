@@ -1,5 +1,5 @@
-/* Admin page. Colors come from the variables in cssreview.css,
-   so the light theme works here too. */
+/* Стили админки. Цвета берём из cssreview.css,
+   поэтому светлая тема тоже работает. */
 
 #news-form {
   display: grid;
@@ -41,7 +41,7 @@ button:disabled {
   cursor: default;
 }
 
-/* "Loading…", "No news yet." and errors */
+/* сообщения: загрузка, пустой список, ошибка */
 .status {
   color: var(--muted);
 }
@@ -54,7 +54,7 @@ button:disabled {
   color: #f87171;
 }
 
-/* long names and emails must not break the row */
+/* длинный текст переносится на новую строку */
 .review-row div {
   min-width: 0;
   overflow-wrap: anywhere;

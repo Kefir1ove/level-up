@@ -1,6 +1,6 @@
 // ============================================================
-// Admin page: registrations, a form for news, a list of news.
-// All data goes to the page with textContent / createElement.
+// Админка: список заявок, форма новости, список новостей.
+// Данные вставляем через textContent, без innerHTML (так безопасно).
 // ============================================================
 
 const registrationsStatus = document.querySelector("#registrations-status");
@@ -15,16 +15,17 @@ const newsList = document.querySelector("#news-list");
 
 
 // ============================================================
-// Helpers
+// Вспомогательные функции
 // ============================================================
 
-// shows a message; isError = true makes it red
+// показывает сообщение; если isError = true, оно красное
 function showStatus(element, text, isError) {
   element.textContent = text;
   element.classList.toggle("error", isError);
 }
 
-// sends a request and returns the data from the server
+// отправляет запрос на сервер и возвращает ответ
+// path = адрес после /api/, options = метод и данные
 async function api(path, options) {
   let response;
 
@@ -34,7 +35,7 @@ async function api(path, options) {
     throw new Error("The server is not available. Start the server and try again.");
   }
 
-  // the answer can be empty (for example after DELETE) → null
+  // после удаления ответ пустой, тогда data = null
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
@@ -44,7 +45,7 @@ async function api(path, options) {
   return data;
 }
 
-// creates one row: a title and lines of text under it
+// создаёт одну строку списка: заголовок и текст под ним
 function createRow(title, lines) {
   const row = document.createElement("li");
   row.className = "review-row";
@@ -67,7 +68,7 @@ function createRow(title, lines) {
 
 
 // ============================================================
-// 1. Registrations: GET /api/registrations
+// 1. Заявки: GET /api/registrations (получить список)
 // ============================================================
 
 async function loadRegistrations() {
@@ -76,7 +77,7 @@ async function loadRegistrations() {
   try {
     const registrations = await api("registrations");
 
-    registrationsList.replaceChildren();   // clear the old list
+    registrationsList.replaceChildren();   // очищаем старый список
     registrations.forEach((person) => {
       const lines = [`${person.email} · ${person.age} years old`];
       if (person.about) {
@@ -94,7 +95,7 @@ async function loadRegistrations() {
 
 
 // ============================================================
-// 2. Add news: POST /api/news
+// 2. Добавить новость: POST /api/news
 // ============================================================
 
 newsForm.addEventListener("submit", async (e) => {
@@ -106,17 +107,17 @@ newsForm.addEventListener("submit", async (e) => {
   const text = document.querySelector("#news-text").value.trim();
   const image = document.querySelector("#news-image").value.trim();
 
-  // "required" does not stop a field with only spaces
+  // required не замечает поле из одних пробелов, проверяем сами
   if (title === "" || category === "" || text === "" || image === "") {
     showStatus(formStatus, "Please fill in all fields.", true);
     return;
   }
 
-  addButton.disabled = true;   // no double clicks
+  addButton.disabled = true;   // чтобы не нажали два раза
   showStatus(formStatus, "Sending…", false);
 
   try {
-    // the same fields as in js/data.js
+    // отправляем новость на сервер; alt = описание картинки
     await api("news", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -125,7 +126,7 @@ newsForm.addEventListener("submit", async (e) => {
 
     showStatus(formStatus, "The news is added.", false);
     newsForm.reset();
-    await loadNews();   // show the new list
+    await loadNews();   // обновляем список
   } catch (error) {
     showStatus(formStatus, error.message, true);
   } finally {
@@ -135,7 +136,7 @@ newsForm.addEventListener("submit", async (e) => {
 
 
 // ============================================================
-// 3. News: GET /api/news and DELETE /api/news/:id
+// 3. Новости: GET /api/news (получить), DELETE /api/news/:id (удалить)
 // ============================================================
 
 async function loadNews() {
@@ -144,7 +145,7 @@ async function loadNews() {
   try {
     const news = await api("news");
 
-    newsList.replaceChildren();   // clear the old list
+    newsList.replaceChildren();   // очищаем старый список
     news.forEach((item) => {
       const row = createRow(item.title, [`${item.category} · ${item.date}`, item.text]);
 
@@ -173,7 +174,7 @@ async function deleteNews(item, button) {
 
   try {
     await api(`news/${item.id}`, { method: "DELETE" });
-    await loadNews();   // show the new list
+    await loadNews();   // обновляем список
   } catch (error) {
     showStatus(newsStatus, error.message, true);
     button.disabled = false;
@@ -181,6 +182,6 @@ async function deleteNews(item, button) {
 }
 
 
-// first load
+// загружаем оба списка при открытии страницы
 loadRegistrations();
 loadNews();

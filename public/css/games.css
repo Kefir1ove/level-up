@@ -742,7 +742,7 @@ section {
   color: var(--good);
 }
 
-/* an error from the server */
+/* ошибка от сервера: красный текст */
 #success-message.error {
   color: #f87171;
 }

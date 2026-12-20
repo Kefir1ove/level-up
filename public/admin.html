@@ -15,17 +15,17 @@
 <header class="sticky top-0 z-40 bg-[#151525] border-b">
     <div class="max-w-6xl mx-auto px-6 h-20 flex flex-row items-center justify-between relative">
 
-        <!-- Logo: Left -->
+        <!-- Логотип -->
         <a href="index.html" class="shrink-0">
             <img src="images/Logo.png" alt="Logo" class="h-32 w-32">
         </a>
 
-        <!-- Burger button: Mobile -->
+        <!-- Бургер-кнопка для телефона -->
         <button id="burger-button" class="md:hidden text-3xl cursor-pointer" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
         ☰
         </button>
 
-        <!-- Navigation: Center -->
+        <!-- Меню -->
         <nav id="main-navigation"
             class="hidden absolute top-full left-0 w-full bg-[#151525] border-b md:border-0 md:static md:block md:w-auto md:flex-1">
 
@@ -43,7 +43,7 @@
                     <a href="news.html" class="hover:text-[#8B5CF6] transition">News</a>
                 </li>
 
-                <!-- Mobile buttons -->
+                <!-- Кнопки для телефона -->
                 <li class="md:hidden">
                     <button id="theme-toggle-mobile" type="button"
                         class="border-2 border-[#8B5CF6] rounded-full px-5 py-2">
@@ -61,7 +61,7 @@
             </ul>
         </nav>
 
-        <!-- Right buttons: Desktop -->
+        <!-- Кнопки для компьютера -->
         <div class="hidden md:flex items-center gap-3 shrink-0">
 
             <button id="theme-toggle" type="button"
@@ -85,14 +85,14 @@
       <h1>Admin page</h1>
     </section>
 
-    <!-- 1. Registrations: GET /api/registrations -->
+    <!-- 1. Список заявок -->
     <section aria-labelledby="registrations-title">
       <h2 id="registrations-title">Registrations</h2>
       <p id="registrations-status" class="status" role="status"></p>
       <ul id="registrations-list" class="review-list"></ul>
     </section>
 
-    <!-- 2. New story: POST /api/news -->
+    <!-- 2. Форма: добавить новость -->
     <section aria-labelledby="add-title">
       <h2 id="add-title">Add news</h2>
       <form id="news-form" class="box">
@@ -116,7 +116,7 @@
       </form>
     </section>
 
-    <!-- 3. News: GET /api/news and DELETE /api/news/:id -->
+    <!-- 3. Список новостей с кнопкой Delete -->
     <section aria-labelledby="news-list-title">
       <h2 id="news-list-title">News</h2>
       <p id="news-status" class="status" role="status"></p>
