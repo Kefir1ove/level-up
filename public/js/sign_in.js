@@ -3,6 +3,7 @@
 // The "Sign up" buttons open the window.
 // It closes with the × button, a click outside the box and the Esc key.
 // ============================================================
+document.addEventListener("DOMContentLoaded", () => {
 const registerModal = document.querySelector("#register-modal");
 const openButtons = document.querySelectorAll(".open-register");
 const closeButton = document.querySelector("#close-register");
@@ -82,8 +83,15 @@ const ageError = document.querySelector("#age-error");
 const passwordError = document.querySelector("#password-error");
 const confirmError = document.querySelector("#confirm-error");
 const successMessage = document.querySelector("#success-message");
+const submitButton = form.querySelector('button[type="submit"]');
 
-form.addEventListener("submit", (e) => {
+// one message under the button: green = success, red = error
+function showMessage(text, isError) {
+  successMessage.textContent = text;
+  successMessage.classList.toggle("error", isError);
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   // read the values; trim() removes spaces, so "   " counts as empty
@@ -92,6 +100,7 @@ form.addEventListener("submit", (e) => {
   const age = Number(ageInput.value);   // the text "17" → the number 17
   const password = passwordInput.value;
   const confirm = confirmInput.value;
+  const about = aboutInput.value.trim();
 
   // remove the old messages
   usernameError.textContent = "";
@@ -99,7 +108,7 @@ form.addEventListener("submit", (e) => {
   ageError.textContent = "";
   passwordError.textContent = "";
   confirmError.textContent = "";
-  successMessage.textContent = "";
+  showMessage("", false);
 
   let hasError = false;
 
@@ -154,8 +163,33 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  // everything is correct
-  successMessage.textContent = `Welcome, ${username}! You are registered on LevelUp.`;
-  form.reset();     // clear all fields
-  updateCounter();  // the counter shows "0 / 300" again
+  // everything is correct → send the data to the server
+  submitButton.disabled = true;   // no double clicks
+  showMessage("Sending…", false);
+
+  try {
+    // the password is NOT sent
+    const response = await fetch("/api/registrations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, email, age, about })
+    });
+
+    // the server answered with an error → show its text from the field "error"
+    if (!response.ok) {
+      const data = await response.json();
+      showMessage(data.error, true);
+      return;
+    }
+
+    showMessage(`Welcome, ${username}! You are registered on LevelUp.`, false);
+    form.reset();     // clear all fields
+    updateCounter();  // the counter shows "0 / 300" again
+  } catch (error) {
+    // there is no answer: the server is off or there is no internet
+    showMessage("The server is not available now. Please try again later.", true);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
 });

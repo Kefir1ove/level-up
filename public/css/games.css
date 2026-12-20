@@ -6,6 +6,7 @@
     --accent: #22D3EE;
     --text: #F3F4F6;
     --muted: #9CA3AF;
+    --good: #22c55e;
     --border: #2B2B43;
     --radius: 16px;
     --container-width: 1200px;
@@ -739,6 +740,11 @@ section {
 #success-message {
   font-weight: 600;
   color: var(--good);
+}
+
+/* an error from the server */
+#success-message.error {
+  color: #f87171;
 }
 
 /* the × button in the corner */
