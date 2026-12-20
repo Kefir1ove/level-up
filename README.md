@@ -19,10 +19,10 @@ Built with HTML, Tailwind CSS (`js/tailwind.js`), custom CSS, vanilla JavaScript
 
 | Team member | Role | Work |
 | --- | --- | --- |
-| Person 1: _name_ | Server | Project setup, `server.js`, `db.js`, news routes (`/api/news`: GET, POST, DELETE), error handling |
-| Person 2: _name_ | Database | PostgreSQL, `schema.sql`, `seed.sql`, registration routes (`/api/registrations`), README sections 4–6 |
-| Person 3: _name_ | Cards and fixes | Fixes after Midterm 1 and 2 (section 3); loading news cards from the server with `fetch("/api/news")`; "Loading…" and error messages; removed `data.js`; search by title and filter by category in `news.html` (together with sorting and the countdown); removed the unused `new form.js`; README sections 1–3 |
-| Person 4: _name_ | Form, admin page, pitch | Sending the registration form to the server (`sign_in.js`), `admin.html` and `admin.js`, presentation and pitch |
+| Person 1: Руднев Ярослав| Server | Project setup, `server.js`, `db.js`, news routes (`/api/news`: GET, POST, DELETE), error handling |
+| Person 2: Ляшенко Артур | Database | PostgreSQL, `schema.sql`, `seed.sql`, registration routes (`/api/registrations`), README sections 4–6 |
+| Person 3: Алтай Ернур| Cards and fixes | Fixes after Midterm 1 and 2 (section 3); loading news cards from the server with `fetch("/api/news")`; "Loading…" and error messages; removed `data.js`; search by title and filter by category in `news.html` (together with sorting and the countdown); removed the unused `new form.js`; README sections 1–3 |
+| Person 4: Арнай Ералы | Form, admin page, pitch | Sending the registration form to the server (`sign_in.js`), `admin.html` and `admin.js`, presentation and pitch |
 
 ## 3. Fixes
 
