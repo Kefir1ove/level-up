@@ -4,10 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>News</title>
+  <title>News | LevelUp</title>
   <link rel="stylesheet" href="css/cssreview.css">
   <script src="js/tailwind.js"></script>
-  <script src="js/data.js" defer></script>
   <script src="js/news.js" defer></script>
   <script src="js/common.js" defer></script>
   <script src="js/sign_in.js" defer></script>
@@ -98,8 +97,10 @@
                px-6 xl:px-12
                py-10 md:py-16">
 
-    <section id="featured-story" aria-labelledby="featured-title">
-      <article class="flex flex-col md:flex-row
+    <h1 class="text-3xl md:text-5xl font-extrabold mb-8">Gaming News</h1>
+
+    <div id="featured-story">
+      <article aria-labelledby="featured-title" class="flex flex-col md:flex-row
                   md:items-center
                   gap-6 md:gap-10
                   bg-[#151525]
@@ -139,7 +140,7 @@
             for the future.
           </p>
 
-          <a href="#" class="inline-block
+          <a href="#latest-news" class="inline-block
                 bg-[#8B5CF6] hover:bg-[#8B5CF6]/80
                 transition
                 text-[#F3F4F6]
@@ -153,29 +154,54 @@
 
         </div>
       </article>
-    </section>
+    </div>
 
     <section id="latest-news" aria-labelledby="latest-title" class="mt-12 md:mt-16">
 
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <h2 id="latest-title" class="text-2xl md:text-3xl font-bold">
           Latest News
         </h2>
 
-        <label class="flex items-center gap-3 text-sm text-[#9CA3AF]">
-          Sort by
-          <select id="news-sort"
-                  class="bg-[#151525] text-[#F3F4F6]
-                         border border-[#9CA3AF]/20
-                         focus:border-[#22D3EE] outline-none
-                         rounded-lg px-4 py-2 cursor-pointer">
-            <option value="newest">Date: newest first</option>
-            <option value="oldest">Date: oldest first</option>
-          </select>
-        </label>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+          <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+            Search by title
+            <input id="news-search" type="search" placeholder="Type a title…" autocomplete="off" disabled
+                   class="bg-[#151525] text-[#F3F4F6]
+                          border border-[#9CA3AF]/20
+                          focus:border-[#22D3EE] outline-none
+                          rounded-lg px-4 py-2 w-full sm:w-56">
+          </label>
+
+          <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+            Category
+            <select id="news-category" disabled
+                    class="bg-[#151525] text-[#F3F4F6]
+                           border border-[#9CA3AF]/20
+                           focus:border-[#22D3EE] outline-none
+                           rounded-lg px-4 py-2 cursor-pointer w-full sm:w-48">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1 text-sm text-[#9CA3AF]">
+            Sort by
+            <select id="news-sort" disabled
+                    class="bg-[#151525] text-[#F3F4F6]
+                           border border-[#9CA3AF]/20
+                           focus:border-[#22D3EE] outline-none
+                           rounded-lg px-4 py-2 cursor-pointer w-full sm:w-52">
+              <option value="newest">Date: newest first</option>
+              <option value="oldest">Date: oldest first</option>
+            </select>
+          </label>
+        </div>
       </div>
 
-      <!-- Cards are created by js/news.js from the array in js/data.js -->
+      <!-- Shows "Loading…" / "Server is not available" -->
+      <p id="news-status" role="status" aria-live="polite" class="text-[#9CA3AF] mt-6"></p>
+
+      <!-- Cards are loaded from GET /api/news by js/news.js -->
       <div id="news-list" class="flex flex-col xl:grid xl:grid-cols-4 gap-6 mt-6"></div>
     </section>
 
@@ -186,10 +212,10 @@
       </h2>
 
       <div class="mt-6 bg-[#151525] border border-[#9CA3AF]/20 rounded-2xl p-6 md:p-8 text-center">
-        <img src="images/news-8.jpg" alt="Castlevania: Belmont's Curse"
+        <img src="images/news-6.jpg" alt="FINAL FANTASY RESONANCE"
              class="w-full max-w-md h-auto mx-auto rounded-xl object-cover">
 
-        <a href="https://store.steampowered.com/app/4231820/Castlevania_Belmonts_Curse/"
+        <a href="https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/"
            target="_blank" rel="noopener noreferrer"
            class="inline-block mt-4 mb-6
                   bg-[#8B5CF6] hover:bg-[#8B5CF6]/80 transition
