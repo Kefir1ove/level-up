@@ -83,3 +83,63 @@ async function loadNews() {
 
 sortSelect.addEventListener("change", loadNews);
 loadNews();
+
+// ============================================================
+// Feature 2: Countdown timer to the next upcoming release
+// Release dates are read from data-release in the table rows.
+// Updates every second: days, hours, minutes, seconds.
+// ============================================================
+const releaseRows = document.querySelectorAll("#releases-body tr[data-release]");
+const countdownTitle = document.getElementById("countdown-title");
+const countdownTimer = document.getElementById("countdown-timer");
+const daysElement = document.getElementById("cd-days");
+const hoursElement = document.getElementById("cd-hours");
+const minutesElement = document.getElementById("cd-minutes");
+const secondsElement = document.getElementById("cd-seconds");
+
+// Finds the closest release that is still in the future (or null)
+function getNextRelease() {
+  const now = Date.now();
+  let next = null;
+
+  releaseRows.forEach((row) => {
+    const time = new Date(row.dataset.release).getTime();
+    if (time > now && (next === null || time < next.time)) {
+      next = { time: time, title: row.cells[1].textContent.trim() };
+    }
+  });
+
+  return next;
+}
+
+// 5 -> "05"
+function padNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
+function updateCountdown() {
+  const next = getNextRelease();
+
+  if (next === null) {
+    countdownTitle.textContent = "No upcoming releases";
+    countdownTimer.classList.add("hidden");
+    return;
+  }
+
+  countdownTimer.classList.remove("hidden");
+  countdownTitle.textContent = next.title;
+
+  const totalSeconds = Math.floor((next.time - Date.now()) / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  daysElement.textContent = padNumber(days);
+  hoursElement.textContent = padNumber(hours);
+  minutesElement.textContent = padNumber(minutes);
+  secondsElement.textContent = padNumber(seconds);
+}
+
+updateCountdown(); // show the time immediately, without waiting 1 second
+setInterval(updateCountdown, 1000);
